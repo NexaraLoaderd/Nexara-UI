@@ -1,9 +1,9 @@
 local NexaraKeyUI = {}
 
 local GAME_SCRIPT_IDS = {
-    [6739698191] = "3076d9b80015a808a37f09d10183ce43",
-    [93978595733734] = "3076d9b80015a808a37f09d10183ce43",
-    [9245727061] = "3076d9b80015a808a37f09d10183ce43",
+    [6739698191] = "02228b72ab1ab5a8367392a4db50ffca",
+    [93978595733734] = "02228b72ab1ab5a8367392a4db50ffca",
+    [9245727061] = "02228b72ab1ab5a8367392a4db50ffca",
     [6945584306] = "8e55eaa99f6b916d92b8aa93a71185b8",
     [94647229517154] = "8e55eaa99f6b916d92b8aa93a71185b8",
     [85946466968831] = "8e55eaa99f6b916d92b8aa93a71185b8",
@@ -151,7 +151,7 @@ local function resolveLuarmorScriptId(cfgId)
     if type(cfgId) == "string" and cfgId ~= "" and cfgId:upper() ~= "AUTO" then
         return cfgId
     end
-    return GAME_SCRIPT_IDS[game.PlaceId] or GAME_SCRIPT_IDS[game.GameId] or "3076d9b80015a808a37f09d10183ce43"
+    return GAME_SCRIPT_IDS[game.PlaceId] or GAME_SCRIPT_IDS[game.GameId] or "02228b72ab1ab5a8367392a4db50ffca"
 end
 
 local function validateWithLuarmor(scriptId, key)
