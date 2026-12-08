@@ -1111,7 +1111,67 @@ function NexaraKeyUI.Open(userOpts)
 end
 
 if not _G.NexaraKeyUI_LibOnly then
-    NexaraKeyUI.Open()
+    do
+        if not game:IsLoaded() then
+            pcall(function() game.Loaded:Wait() end)
+        end
+        local function trimKey(v)
+            return tostring(v or ""):match("^%s*(.-)%s*$") or ""
+        end
+        local function envOf(fn, ...)
+            if type(fn) ~= "function" then return nil end
+            local ok, env = pcall(fn, ...)
+            return ok and type(env) == "table" and env or nil
+        end
+        local genv = envOf(getgenv)
+        local cenv = envOf(getfenv, 1)
+        local function pickKey(...)
+            for _, k in ipairs({ ... }) do
+                local v = (cenv and cenv[k]) or rawget(_G, k) or (genv and genv[k])
+                if type(v) == "string" and trimKey(v) ~= "" then
+                    return trimKey(v)
+                end
+            end
+            return nil
+        end
+
+        local routeId = GAME_SCRIPT_IDS[game.PlaceId] or GAME_SCRIPT_IDS[game.GameId]
+        if routeId then
+            _G.LUARMOR_SCRIPT_ID = routeId
+            if genv then genv.LUARMOR_SCRIPT_ID = routeId end
+
+            local sk = pickKey("script_key", "SCRIPT_KEY")
+                or (type(script_key) == "string" and trimKey(script_key) ~= "" and trimKey(script_key))
+                or (type(SCRIPT_KEY) == "string" and trimKey(SCRIPT_KEY) ~= "" and trimKey(SCRIPT_KEY))
+                or nil
+
+            if sk then
+                -- Whitelist / pre-supplied script_key: load Luarmor directly without flashing Key UI
+                script_key, SCRIPT_KEY = sk, sk
+                _G.script_key, _G.SCRIPT_KEY = sk, sk
+                if genv then genv.script_key, genv.SCRIPT_KEY = sk, sk end
+
+                local state = (genv and genv.NexaraLoaderState) or _G.NexaraLoaderState or { loading = {} }
+                state.loading = state.loading or {}
+                _G.NexaraLoaderState = state
+                if genv then genv.NexaraLoaderState = state end
+
+                if not state.loading[routeId] then
+                    state.loading[routeId] = true
+                    local src = fetchHttpText("https://api.luarmor.net/files/v4/loaders/" .. routeId .. ".lua")
+                    local fn = src and loadstring(src)
+                    local okRun = fn and pcall(fn)
+                    state.loading[routeId] = nil
+                    if not okRun then
+                        NexaraKeyUI.Open({ LuarmorScriptId = routeId })
+                    end
+                end
+            else
+                -- Free user (no script_key): open Nexara Key System UI
+                NexaraKeyUI.Open({ LuarmorScriptId = routeId })
+            end
+        end
+    end
 end
 
 return NexaraKeyUI
