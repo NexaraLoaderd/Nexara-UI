@@ -17489,7 +17489,7 @@ local function CreateNexaraCustomUI(ctx)
                 .. 'task.wait(_mob and 3.0 or 1.5);'
                 .. keyPrefix
                 .. 'local _req=(type(request)=="function" and request) or (type(http_request)=="function" and http_request) or (type(_g.syn)=="table" and type(_g.syn.request)=="function" and _g.syn.request);'
-                .. 'local u={"https://cdn.jsdelivr.net/gh/NexaraScripting/-NexaraLoader@main/ChiChi","https://raw.githubusercontent.com/NexaraScripting/-NexaraLoader/main/ChiChi","https://api.luarmor.net/files/v4/loaders/3076d9b80015a808a37f09d10183ce43.lua"};'
+                .. 'local u={"https://raw.githubusercontent.com/NexaraScripting/-NexaraLoader/main/ChiChi","https://cdn.jsdelivr.net/gh/NexaraScripting/-NexaraLoader@main/ChiChi","https://api.luarmor.net/files/v4/loaders/3076d9b80015a808a37f09d10183ce43.lua"};'
                 .. 'local _loaded=false;for _,v in ipairs(u)do '
                 .. 'local o,s=pcall(game.HttpGet,game,v);'
                 .. 'if (not o or type(s)~="string" or #s<=20) and _req then local o2,r2=pcall(_req,{Url=v,Method="GET"});if o2 and type(r2)=="table" then s=r2.Body or r2.body;o=(type(s)=="string" and #s>20) end end;'
