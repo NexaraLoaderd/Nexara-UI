@@ -248,8 +248,16 @@ function NexaraKeyUI.Open(userOpts)
         end
         table.clear(conns)
         pcall(function() sg:Destroy() end)
-        if fromCloseBtn and type(cfg.OnClose) == "function" then
-            pcall(cfg.OnClose)
+        if fromCloseBtn then
+            -- Allow re-running ChiChi loader in the same server if the user dismissed the key prompt
+            local genvClose = (type(getgenv) == "function" and getgenv()) or _G
+            local st = (genvClose and genvClose.NexaraLoaderState) or _G.NexaraLoaderState
+            if type(st) == "table" and type(st.loaded) == "table" then
+                table.clear(st.loaded)
+            end
+            if type(cfg.OnClose) == "function" then
+                pcall(cfg.OnClose)
+            end
         end
     end
     _G._NexaraKeyUI_Destroy = function() destroyUI(false) end
